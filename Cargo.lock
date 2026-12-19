@@ -75,8 +75,8 @@ dependencies = [
 
 [[package]]
 name = "harness-nexus-library"
-version = "1.0.1"
-source = "git+https://github.com/LiGoldragon/harness-nexus-library?rev=276bfa6fd6f1fb416f3993073534067a14f0d464#276bfa6fd6f1fb416f3993073534067a14f0d464"
+version = "1.0.2"
+source = "git+https://github.com/LiGoldragon/harness-nexus-library?rev=1baa0d911f8ce018edc860c225a91ca54b4902e9#1baa0d911f8ce018edc860c225a91ca54b4902e9"
 dependencies = [
  "rkyv",
  "signal",
@@ -84,7 +84,7 @@ dependencies = [
 
 [[package]]
 name = "harness-nexus-library-tests"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "harness-nexus-library",
 ]

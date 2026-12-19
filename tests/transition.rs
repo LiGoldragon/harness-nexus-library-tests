@@ -1,5 +1,5 @@
 //! How a session's state moves on each event, through the public surface of
-//! the harness library, as the diagram of vision harness-nexus 1.2.0 draws it.
+//! the harness library, as the diagram of vision harness-nexus 1.3.0 draws it.
 
 use harness::{Event, Failure, Flow, State, Tokens, WorkId};
 
@@ -177,4 +177,48 @@ fn a_harness_that_goes_down_rests_a_working_waiting_or_blocked_session_and_leave
         assert_eq!(state.down(&mut in_flight), state);
         assert!(in_flight.is_empty());
     }
+}
+
+fn turn_endings() -> [Event; 3] {
+    [
+        Event::TurnEnded,
+        Event::Interrupted,
+        Event::Failed(Failure("x".into())),
+    ]
+}
+
+#[test]
+fn a_blocked_session_whose_turn_ends_rests_when_nothing_is_in_flight() {
+    for ending in turn_endings() {
+        let mut in_flight = Vec::new();
+        assert_eq!(
+            State::Flowing(Flow::Blocked).after(&ending, &mut in_flight),
+            State::Flowing(Flow::Rested),
+            "{ending:?}"
+        );
+        assert!(in_flight.is_empty());
+    }
+}
+
+#[test]
+fn a_blocked_session_whose_turn_ends_waits_when_work_is_in_flight() {
+    for ending in turn_endings() {
+        let mut in_flight = vec![work("b1")];
+        assert_eq!(
+            State::Flowing(Flow::Blocked).after(&ending, &mut in_flight),
+            State::Flowing(Flow::Waiting),
+            "{ending:?}"
+        );
+        assert_eq!(in_flight, vec![work("b1")]);
+    }
+}
+
+#[test]
+fn a_waiting_session_stays_waiting_when_interrupted() {
+    let mut in_flight = vec![work("b1")];
+    assert_eq!(
+        State::Flowing(Flow::Waiting).after(&Event::Interrupted, &mut in_flight),
+        State::Flowing(Flow::Waiting)
+    );
+    assert_eq!(in_flight, vec![work("b1")]);
 }

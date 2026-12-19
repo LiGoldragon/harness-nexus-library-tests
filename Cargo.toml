@@ -1,17 +1,17 @@
 [package]
 name = "harness-nexus-library-tests"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.89"
 publish = false
 
-# The tests of the harness library 1.0.x, run through its public surface, taken
+# The tests of the harness library 1.0.2, run through its public surface, taken
 # by git at the commit whose behaviour they test. A new library commit is tested
 # by repinning the rev below and `cargo update -p harness-nexus-library`.
 [workspace]
 
 [dependencies]
-harness = { package = "harness-nexus-library", git = "https://github.com/LiGoldragon/harness-nexus-library", rev = "276bfa6fd6f1fb416f3993073534067a14f0d464" }
+harness = { package = "harness-nexus-library", git = "https://github.com/LiGoldragon/harness-nexus-library", rev = "1baa0d911f8ce018edc860c225a91ca54b4902e9" }
 
 [lints.rust]
 unsafe_code = "forbid"

@@ -4,10 +4,10 @@ The tests of the [harness library](https://github.com/LiGoldragon/harness-nexus-
 (harness-nexus-library), apart from its code. They run through its public
 surface, taken by git at the one rev `Cargo.toml` pins, and check how a
 session's state moves on each event as the diagram of vision harness-nexus
-1.2.0 draws it: a state with no edge for an event stays as it is, Ended takes
+1.3.0 draws it: a state with no edge for an event stays as it is, Ended takes
 in every event, and a harness that goes down rests the flowing sessions.
 
-The pin must be the library commit that holds 1.0.1, the strict transitions.
+The pin must be the library commit that holds 1.0.2, the strict transitions of 1.3.0.
 Before that commit is landed the pin is `27361f3`, the library at 1.0.0, and the
 strict-diagram tests fail against it.
 
